@@ -29,6 +29,33 @@ This mod takes advantage of the game having a data driven system, which gives yo
 }
 ```
 
+### Structures
+
+For some structures, it makes sense that torches are already lit when you are nearby, and *then* extinguish after some time.  You can add your own structures to this list by making the following datapack:
+
+`info`: What structures torches are lit when a player approaches.
+
+`json`:
+
+- `replace`: (boolean, optional). When `true`, completely wipes all structures registered from lower-priority data packs.
+- `structures`: (array, required). the registry key of the structure that includes the namespace and path (e.g., `minecraft:village_plains`).
+
+`default:`
+
+```json
+{
+    "structures": [
+        "minecraft:village_plains",
+        "minecraft:village_desert",
+        "minecraft:village_savanna",
+        "minecraft:village_snowy",
+        "minecraft:village_taiga",
+        "minecraft:mansion",
+        "minecraft:pillager_outpost"
+    ]
+}
+```
+
 ### Ignition Items
 
 `info`: Items that can ignite the torch and how much power they emit when doing so.
